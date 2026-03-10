@@ -1,0 +1,71 @@
+
+Take any website and automate a flow from login till checkout.
+
+
+package seleniumworkplace;      //pakage 1 class created
+
+public class Pet {
+	public static String weburl="https://petstore.octoperf.com/actions/Catalog.action";
+	public static String imagecssSelector="img[src='../images/cats_icon.gif']";
+	public static String productidxpath="//tbody/tr[2]/td/a";
+	public static String itemidxpath="//tbody/tr[2]/td/a[text()='EST-14']";
+	public static String addtocartxpath="//tbody/tr[7]/td/a";
+	public static String removexpath="//tbody/tr[2]/td[8]/a";
+	public static String updatecssSelector="input[name='updateCartQuantities']";
+	public static String returnhomepage="#BackLink>a";
+}
+
+
+
+// main class package
+
+package assignmentSelenium;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import seleniumworkplace.Pet;
+
+public class EndtoEnd {
+	static WebDriver driver;
+	public static void printURL() {
+		System.out.println(driver.getCurrentUrl());
+	}
+
+	public static void main(String[] args) {
+		
+  driver=new ChromeDriver();
+  driver.get(Pet.weburl );
+  printURL();
+  
+  WebElement cat=driver.findElement(By.cssSelector(Pet.imagecssSelector));
+  cat.click();
+  printURL();
+  
+  WebElement protuctid=driver.findElement(By.xpath(Pet.productidxpath));
+  protuctid.click();
+  printURL();
+  
+  WebElement itemid=driver.findElement(By.xpath(Pet.itemidxpath));
+  itemid.click();
+  printURL();
+  
+  WebElement addtocart=driver.findElement(By.xpath(Pet.addtocartxpath));
+  addtocart.click();
+  printURL();
+  
+  WebElement remove=driver.findElement(By.xpath(Pet.removexpath));
+  remove.click();
+  printURL();
+  
+  WebElement update=driver.findElement(By.cssSelector(Pet.updatecssSelector));
+ update.click();
+ printURL();
+  
+ WebElement returnhome=driver.findElement(By.cssSelector(Pet.returnhomepage));
+ returnhome.click();
+ printURL();
+  
+}
+}
